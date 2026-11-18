@@ -1,7 +1,6 @@
 {
   "name": "heydev",
-  "displayName": "HeyDev",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Spoken notifications for Claude Code: hear when Claude finishes a task or needs your attention, with a one-line summary Claude writes itself. English, Spanish, Portuguese, French, German and Italian. Local text-to-speech with Piper, no API keys.",
   "author": {
     "name": "Gastón Rodríguez",
@@ -26,7 +25,7 @@
     "nombre": {
       "type": "string",
       "title": "What should it call you?",
-      "description": "The name each notification starts with, e.g. \"Gastón, I'm done in online store\". Leave empty to use the first name of your system account (none on Windows); a dash (-) says no name.",
+      "description": "The name each notification starts with, e.g. \"Gastón, I'm done in online store\". Leave empty (or a dash) for no name.",
       "default": ""
     },
     "idioma": {

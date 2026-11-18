@@ -37,7 +37,7 @@ Requisitos: **Python 3.9 o superior**. El resto depende del sistema:
 
 Al instalar, el plugin te pregunta tres cosas. Para cambiarlas después: desde `/plugin`, en las opciones de **heydev**.
 
-- **Cómo querés que te llame.** Vacío usa el primer nombre de tu usuario del sistema (en Windows no dice nombre); con un guion (`-`) no dice ningún nombre.
+- **Cómo querés que te llame.** Vacío o con un guion (`-`) no dice ningún nombre.
 - **Idioma:** `es`, `en`, `pt`, `fr`, `de` o `it`. Las frases, el resumen de Claude y la voz siguen ese idioma. Vacío usa el idioma del sistema (o inglés si no es uno de esos).
 - **Voz:** cualquiera del [catálogo de Piper](https://huggingface.co/rhasspy/piper-voices). Vacío usa la voz por defecto del idioma (en español, `es_AR-daniela-high`).
 

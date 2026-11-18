@@ -37,7 +37,7 @@ When you install it, the plugin asks three things. Change them later from `/plug
 
 | Option | What it does | If you leave it empty |
 |---|---|---|
-| What should it call you? | The name each notification starts with. A dash (`-`) says no name at all. | The first name of your system account (no name on Windows). |
+| What should it call you? | The name each notification starts with. A dash (`-`) also says no name. | No name. |
 | Language | `en`, `es`, `pt`, `fr`, `de` or `it`. | Your system language, or English if it is not one of these. |
 | Voice | Any voice from the [Piper catalogue](https://huggingface.co/rhasspy/piper-voices), such as `en_GB-alba-medium` or `es_MX-claude-high`. Changing it downloads the new voice once. | The default voice of your language. |
 

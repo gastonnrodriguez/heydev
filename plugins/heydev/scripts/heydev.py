@@ -23,7 +23,6 @@ if WINDOWS:
     import winsound
 else:
     import fcntl
-    import pwd
 
 HOME = os.path.expanduser("~")
 if WINDOWS:
@@ -134,16 +133,6 @@ def bloquear(f, esperar=True):
             time.sleep(0.2)
 
 
-def nombre_del_sistema():
-    """Primer nombre de la cuenta del sistema (en Windows no hay uno confiable)."""
-    if WINDOWS:
-        return ""
-    try:
-        return pwd.getpwuid(os.getuid()).pw_gecos.split(",")[0].split()[0]
-    except Exception:
-        return ""
-
-
 def idioma_del_sistema():
     """Código de dos letras del idioma del sistema, o "" si no se puede saber."""
     for var in ("LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"):
@@ -184,7 +173,7 @@ def config():
     if elegido:
         c["nombre"] = "" if elegido == "-" else elegido
     if c["nombre"] is None:
-        c["nombre"] = nombre_del_sistema()
+        c["nombre"] = ""
     # Idioma: el elegido; si no, el de la voz configurada; si no, el del sistema; si no, inglés.
     candidatos = [c["idioma"], (c["voz"] or "")[:2], idioma_del_sistema(), "en"]
     c["idioma"] = next(i.lower()[:2] for i in candidatos if i and i.lower()[:2] in IDIOMAS)
