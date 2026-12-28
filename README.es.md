@@ -82,3 +82,5 @@ El hook responde en milisegundos y todo lo lento (generar y reproducir la voz) c
 - Windows: `%LOCALAPPDATA%\heydev`
 
 No funciona en sesiones en la nube (el audio sonaría en el servidor) ni dentro de WSL.
+
+Desarrollado con [Claude Code](https://claude.com/claude-code). La idea, las decisiones y las pruebas son de Gastón Rodríguez.

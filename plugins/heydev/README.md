@@ -112,6 +112,8 @@ It sends nothing anywhere: no analytics, no telemetry, and your summaries never 
 
 Bugs, ideas and voices that sound good in your language are welcome as [issues](https://github.com/gastonnrodriguez/heydev/issues), and pull requests too. Reports from macOS and Windows are especially useful.
 
+Built with [Claude Code](https://claude.com/claude-code). The idea, the decisions and the testing are Gastón Rodríguez's.
+
 ## License
 
 [Apache 2.0](https://github.com/gastonnrodriguez/heydev/blob/main/LICENSE)

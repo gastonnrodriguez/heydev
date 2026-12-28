@@ -16,3 +16,5 @@ Used it when it was called claude-voice? Run `/plugin uninstall voice@claude-voi
 En español: [README.es.md](README.es.md).
 
 Issues and pull requests are welcome: [open an issue](https://github.com/gastonnrodriguez/heydev/issues).
+
+Built with [Claude Code](https://claude.com/claude-code). The idea, the decisions and the testing are Gastón Rodríguez's.
