@@ -55,6 +55,16 @@ Optionally, a `config.json`:
 
 What you choose in the plugin options wins over this file.
 
+### Pronunciation
+
+Spanish voices misread many programming words, so the plugin ships a [dictionary](scripts/pronunciacion_es.json) that respells them just before speaking. Claude's text does not change. To add or override words, in any language, put `pronunciacion` in `config.json`, with each word spelled the way it should sound:
+
+```json
+{ "pronunciacion": { "nginx": "engine x", "kubectl": "cube control" } }
+```
+
+Dictionaries for other languages are welcome: add a `pronunciacion_<language>.json` next to the Spanish one.
+
 ## How it works
 
 Three Claude Code hooks:

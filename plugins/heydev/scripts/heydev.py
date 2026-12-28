@@ -263,10 +263,51 @@ def instalar(c):
     hablar(c, [(saludo(c, frase(c, "lista")), True)])
 
 
+# ---------- pronunciación ----------
+
+def diccionario(c):
+    """Palabras que Piper lee mal y cómo escribirlas para que suenen bien.
+
+    El de fábrica depende del idioma de la voz (pronunciacion_es.json); lo que el usuario
+    ponga en "pronunciacion" de config.json se suma y manda.
+    """
+    palabras = {}
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"pronunciacion_{c['voz'][:2].lower()}.json")
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            palabras.update(json.load(f))
+    except FileNotFoundError:
+        pass  # ese idioma todavía no tiene diccionario
+    except (OSError, ValueError) as e:
+        log("ERROR diccionario:", e)
+    propias = c.get("pronunciacion")
+    if isinstance(propias, dict):
+        palabras.update({k.lower(): v for k, v in propias.items() if isinstance(v, str)})
+    return palabras
+
+
+def para_leer(c, texto):
+    """El texto como hay que dárselo a Piper: "falta la API" -> "falta la api"."""
+    palabras = diccionario(c)
+
+    def cambiar(m):
+        p = m[0]
+        # Las claves en mayúsculas (CI, IA) solo valen así escritas; el resto, de cualquier forma.
+        for clave in (p.lower(), p):
+            if clave in palabras:
+                return palabras[clave]
+        if p[-1] == "s" and p[:-1].lower() in palabras:  # plurales: webhooks, APIs
+            return palabras[p[:-1].lower()] + "s"
+        return p
+
+    return re.sub(r"\w+", cambiar, texto)
+
+
 # ---------- voz ----------
 
 def sintetizar(c, texto, guardar):
     """Devuelve la ruta de un .wav con el texto. Las frases fijas quedan en caché."""
+    texto = para_leer(c, texto)
     h = hashlib.sha1((c["voz"] + "|" + texto).encode()).hexdigest()[:16]
     carpeta = CACHE if guardar else TMP
     destino = os.path.join(carpeta, h + ".wav")

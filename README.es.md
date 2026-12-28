@@ -55,6 +55,16 @@ Opcional, un `config.json`:
 
 - Estas tres opciones también se pueden poner acá (`nombre`, `idioma`, `voz`); lo que elijas en el plugin tiene prioridad.
 
+### Pronunciación
+
+En español, la voz leía mal muchas palabras de programación ("webhook" sonaba "ueb-ook" y "login", "lojin"). El plugin trae un [diccionario](plugins/heydev/scripts/pronunciacion_es.json) con más de 200 que las corrige solo al hablar: el texto de Claude no cambia. Para sumar las tuyas o cambiar alguna, agregá `pronunciacion` al `config.json`, con cada palabra escrita como querés que suene:
+
+```json
+{ "pronunciacion": { "plugin": "pluguin", "kubectl": "kiub control" } }
+```
+
+¿Falta alguna que uses mucho? Mandá un pull request o abrí un issue.
+
 ## Cómo funciona
 
 Tres hooks de Claude Code:
