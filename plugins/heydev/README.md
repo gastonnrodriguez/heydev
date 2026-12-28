@@ -1,9 +1,9 @@
 # HeyDev: spoken notifications for Claude Code
 
-Claude Code tells you **out loud** when it finishes a task or needs your attention, so you can leave it working on another monitor without watching it.
+HeyDev adds **voice alerts** to Claude Code: you hear when it finishes a task or needs your attention, so you can leave it working on another monitor without watching it.
 
-- When Claude finishes: "Gastón, I'm done in online store." followed by a one-line summary that Claude writes itself ("payments endpoint ready, webhook still needs testing").
-- When Claude asks for a permission or a question: "Gastón, in weather app, I need your attention."
+- When Claude finishes: "Gastón, online store is done." followed by a one-line summary that Claude writes itself ("payments endpoint ready, webhook still needs testing").
+- When Claude asks for a permission or a question: "Gastón, weather app needs your attention."
 - Claude's reply stays untouched: the summary travels in an HTML comment (`<!-- voice: ... -->`) at the end of the reply, which markdown does not display.
 - Local, free text-to-speech with [Piper](https://github.com/OHF-Voice/piper1-gpl): no API keys, no GPU, nothing sent to a speech service.
 - If several sessions finish at once, they take turns.

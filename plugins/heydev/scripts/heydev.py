@@ -69,7 +69,7 @@ IDIOMAS = {
            "falta_python": "Para tener la voz buena, me falta algo de Python. Mirá el log.",
            "ejemplo": "listo el endpoint de pagos, falta probar el webhook"},
     "en": {"nombre": "English", "voz": "en_US-lessac-high",
-           "termine": "I'm done in {p}.", "atencion": "in {p}, I need your attention.",
+           "termine": "{p} is done.", "atencion": "{p} needs your attention.",
            "proyecto": "your project", "lista": "I have my voice now. I'll let you know when each task is done.",
            "falta_python": "To get the good voice, something is missing in Python. Check the log.",
            "ejemplo": "payments endpoint ready, webhook still needs testing"},

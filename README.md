@@ -1,6 +1,6 @@
 # HeyDev
 
-*"Gastón, I'm done in online store."*
+*"Gastón, online store is done."*
 
 Spoken notifications for Claude Code: hear when Claude finishes a task or needs your attention, with a one-line summary Claude writes itself. Six languages. Local text-to-speech with [Piper](https://github.com/OHF-Voice/piper1-gpl), no API keys. Linux, macOS and Windows.
 
